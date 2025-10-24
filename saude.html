@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saúde - Monitoramento do Zoológico</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-left">
+            <span class="site-name">Monitoramento do Zoológico</span>
+        </div>
+        <div class="nav-right">
+            <a href="index.html" class="nav-link">
+                <span>Início</span>
+                <div class="nav-indicator"></div>
+            </a>
+            <a href="registros.html" class="nav-link">
+                <span>Registros</span>
+                <div class="nav-indicator"></div>
+            </a>
+            <a href="es.html" class="nav-link">
+                <span>Entrada/Saída</span>
+                <div class="nav-indicator"></div>
+            </a>
+            <a href="saude.html" class="nav-link active">
+                <span>Saúde</span>
+                <div class="nav-indicator"></div>
+            </a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="page-header">
+            <h1>Monitoramento de Saúde</h1>
+            <p>Acompanhe o estado de saúde de todos os animais</p>
+        </header>
+
+        <div class="health-sections">
+            <div class="health-section healthy-section">
+                <div class="health-section-header">
+                    <div class="health-section-title">
+                        <i class="fas fa-heart"></i>
+                        <h2>Saudáveis</h2>
+                    </div>
+                    <span class="health-count" id="healthyCount">0</span>
+                </div>
+                <div class="health-animals-list" id="healthyList">
+                </div>
+            </div>
+
+            <div class="health-section observation-section">
+                <div class="health-section-header">
+                    <div class="health-section-title">
+                        <i class="fas fa-eye"></i>
+                        <h2>Em Observação</h2>
+                    </div>
+                    <span class="health-count" id="observationCount">0</span>
+                </div>
+                <div class="health-animals-list" id="observationList">
+                </div>
+            </div>
+
+            <div class="health-section recovery-section">
+                <div class="health-section-header">
+                    <div class="health-section-title">
+                        <i class="fas fa-medkit"></i>
+                        <h2>Em Recuperação</h2>
+                    </div>
+                    <span class="health-count" id="recoveryCount">0</span>
+                </div>
+                <div class="health-animals-list" id="recoveryList">
+                </div>
+            </div>
+
+            <div class="health-section sick-section">
+                <div class="health-section-header">
+                    <div class="health-section-title">
+                        <i class="fas fa-heartbeat"></i>
+                        <h2>Doentes</h2>
+                    </div>
+                    <span class="health-count" id="sickCount">0</span>
+                </div>
+                <div class="health-animals-list" id="sickList">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="updateHealthModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Atualizar Status de Saúde</h2>
+                <span class="close" onclick="closeUpdateHealthModal()">&times;</span>
+            </div>
+            <form id="updateHealthForm">
+                <input type="hidden" id="updateHealthAnimalId">
+                <div class="form-group">
+                    <label>Animal</label>
+                    <div class="animal-info">
+                        <strong id="updateHealthAnimalName"></strong>
+                        <span id="updateHealthAnimalDetails"></span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Status Atual</label>
+                    <div class="current-status" id="updateHealthCurrentStatus"></div>
+                </div>
+                <div class="form-group">
+                    <label for="newHealthStatus">Novo Status</label>
+                    <select id="newHealthStatus" required>
+                        <option value="Saudável">Saudável</option>
+                        <option value="Em Observação">Em Observação</option>
+                        <option value="Em Recuperação">Em Recuperação</option>
+                        <option value="Doente">Doente</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="healthNotes">Observações</label>
+                    <textarea id="healthNotes" rows="4" placeholder="Adicione observações sobre a mudança de status..."></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeUpdateHealthModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Atualizar Status</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        loadHealthSections();
+
+        document.getElementById('updateHealthForm').addEventListener('submit', handleUpdateHealth);
+    </script>
+</body>
+</html>

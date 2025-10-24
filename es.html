@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrada/Saída - Monitoramento do Zoológico</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-left">
+            <span class="site-name">Monitoramento do Zoológico</span>
+        </div>
+        <div class="nav-right">
+            <a href="index.html" class="nav-link">
+                <span>Início</span>
+                <div class="nav-indicator"></div>
+            </a>
+            <a href="registros.html" class="nav-link">
+                <span>Registros</span>
+                <div class="nav-indicator"></div>
+            </a>
+            <a href="es.html" class="nav-link active">
+                <span>Entrada/Saída</span>
+                <div class="nav-indicator"></div>
+            </a>
+            <a href="saude.html" class="nav-link">
+                <span>Saúde</span>
+                <div class="nav-indicator"></div>
+            </a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="page-header">
+            <h1>Controle de Entrada e Saída</h1>
+            <button class="btn btn-primary" onclick="openMovementModal()">
+                <i class="fas fa-exchange-alt"></i> Registrar Movimento
+            </button>
+        </header>
+
+        <div class="content-grid">
+            <div class="info-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-check-circle"></i> Animais no Zoológico</h2>
+                </div>
+                <div class="animals-status-list" id="presentAnimalsList">
+                </div>
+            </div>
+
+            <div class="info-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-times-circle"></i> Animais Ausentes</h2>
+                </div>
+                <div class="animals-status-list" id="absentAnimalsList">
+                </div>
+            </div>
+        </div>
+
+        <div class="info-section full-width">
+            <div class="section-header">
+                <h2><i class="fas fa-history"></i> Histórico de Movimentos</h2>
+            </div>
+            <div class="movements-table">
+                <table id="movementsTable">
+                    <thead>
+                        <tr>
+                            <th>Data/Hora</th>
+                            <th>Animal</th>
+                            <th>Código</th>
+                            <th>Tipo</th>
+                            <th>Motivo</th>
+                        </tr>
+                    </thead>
+                    <tbody id="movementsTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="movementModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Registrar Movimento</h2>
+                <span class="close" onclick="closeMovementModal()">&times;</span>
+            </div>
+            <form id="movementForm">
+                <div class="form-group">
+                    <label>Tipo de Movimento</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="movementType" value="Entrada" required>
+                            <span class="radio-custom"></span>
+                            <i class="fas fa-arrow-down"></i> Entrada
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="movementType" value="Saída" required>
+                            <span class="radio-custom"></span>
+                            <i class="fas fa-arrow-up"></i> Saída
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="movementAnimal">Animal</label>
+                    <select id="movementAnimal" required>
+                        <option value="">Selecione um animal</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="movementReason">Motivo</label>
+                    <textarea id="movementReason" rows="3" required placeholder="Descreva o motivo do movimento..."></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeMovementModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Registrar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        loadAnimalsStatus();
+        loadMovementsHistory();
+        loadMovementAnimals();
+        
+        document.getElementById('movementForm').addEventListener('submit', handleMovementRegistration);
+    </script>
+</body>
+</html>

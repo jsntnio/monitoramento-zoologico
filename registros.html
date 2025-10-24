@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registros - Monitoramento do Zoológico</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-left">
+            <span class="site-name">Monitoramento do Zoológico</span>
+        </div>
+        <div class="nav-right">
+            <a href="index.html" class="nav-link">
+                <span>Início</span>
+                <div class="nav-indicator"></div>
+            </a>
+            <a href="registros.html" class="nav-link active">
+                <span>Registros</span>
+                <div class="nav-indicator"></div>
+            </a>
+            <a href="es.html" class="nav-link">
+                <span>Entrada/Saída</span>
+                <div class="nav-indicator"></div>
+            </a>
+            <a href="saude.html" class="nav-link">
+                <span>Saúde</span>
+                <div class="nav-indicator"></div>
+            </a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="page-header">
+            <h1>Registro de Animais</h1>
+            <div class="header-actions">
+                <button class="btn btn-primary" onclick="openAddAnimalModal()">
+                    <i class="fas fa-plus"></i> Adicionar Animal
+                </button>
+                <button class="btn btn-secondary" onclick="openAddSpeciesModal()">
+                    <i class="fas fa-dna"></i> Nova Espécie
+                </button>
+            </div>
+        </header>
+
+        <div class="search-section">
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Buscar por nome, código, espécie...">
+            </div>
+            <div class="filter-options">
+                <select id="filterSpecies" class="filter-select">
+                    <option value="">Todas as Espécies</option>
+                </select>
+                <select id="filterHealth" class="filter-select">
+                    <option value="">Todos os Status de Saúde</option>
+                    <option value="Saudável">Saudável</option>
+                    <option value="Em Observação">Em Observação</option>
+                    <option value="Em Recuperação">Em Recuperação</option>
+                    <option value="Doente">Doente</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="animals-grid" id="animalsGrid">
+        </div>
+    </div>
+
+    <div id="addAnimalModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Adicionar Novo Animal</h2>
+                <span class="close" onclick="closeAddAnimalModal()">&times;</span>
+            </div>
+            <form id="addAnimalForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="animalName">Nome</label>
+                        <input type="text" id="animalName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="animalCode">Código</label>
+                        <input type="text" id="animalCode" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="animalSpecies">Espécie</label>
+                        <select id="animalSpecies" required>
+                            <option value="">Selecione uma espécie</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="animalAge">Idade</label>
+                        <input type="number" id="animalAge" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="animalGender">Sexo</label>
+                        <select id="animalGender" required>
+                            <option value="">Selecione</option>
+                            <option value="Macho">Macho</option>
+                            <option value="Fêmea">Fêmea</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="animalHealth">Saúde</label>
+                        <select id="animalHealth" required>
+                            <option value="Saudável">Saudável</option>
+                            <option value="Em Observação">Em Observação</option>
+                            <option value="Em Recuperação">Em Recuperação</option>
+                            <option value="Doente">Doente</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="animalFeeding">Horário de Alimentação</label>
+                        <input type="time" id="animalFeeding" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeAddAnimalModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Adicionar Animal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="addSpeciesModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Registrar Nova Espécie</h2>
+                <span class="close" onclick="closeAddSpeciesModal()">&times;</span>
+            </div>
+            <form id="addSpeciesForm">
+                <div class="form-group">
+                    <label for="speciesName">Nome da Espécie</label>
+                    <input type="text" id="speciesName" required>
+                </div>
+                <div class="form-group">
+                    <label for="speciesCode">Código da Espécie</label>
+                    <input type="text" id="speciesCode" required>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeAddSpeciesModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Registrar Espécie</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        loadAnimalsGrid();
+        loadSpeciesFilters();
+
+        document.getElementById('searchInput').addEventListener('input', filterAnimals);
+        document.getElementById('filterSpecies').addEventListener('change', filterAnimals);
+        document.getElementById('filterHealth').addEventListener('change', filterAnimals);
+
+        document.getElementById('addAnimalForm').addEventListener('submit', handleAddAnimal);
+        document.getElementById('addSpeciesForm').addEventListener('submit', handleAddSpecies);
+    </script>
+</body>
+</html>
